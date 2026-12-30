@@ -1,6 +1,6 @@
-# GrokMaker
+# AICG_maker
 
-GrokMaker 是一个本地运行的 Grok 图片/视频生成与编辑工作台。前端使用 Vite + React，后端使用 Express + SQLite，所有 xAI 请求都由后端代理，完成的媒体会下载到本地 `media/` 目录并记录到历史库。
+AICG_maker（前身 GrokMaker）是一个本地运行的 Grok 图片/视频生成与编辑工作台。前端使用 Vite + React，后端使用 Express + SQLite，所有 xAI 请求都由后端代理，完成的媒体会下载到本地 `media/` 目录并记录到历史库。
 
 ## 主要功能
 
