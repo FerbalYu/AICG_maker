@@ -1,0 +1,48 @@
+{
+  "name": "grokmaker",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "dev:server": "tsx watch server/index.ts",
+    "check:combat": "tsx scripts/check-combat-templates.ts",
+    "dev:all": "concurrently \"tsx watch server/index.ts\" \"vite --host\"",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "test": "tsx --test --test-concurrency=1 tests/storage-scan.test.ts tests/video-background-sync.test.ts tests/idempotency.test.ts tests/optimize-metrics.test.ts tests/errors.test.ts tests/keyframe-export.test.ts tests/adapters.test.ts tests/grok-subscription.test.ts tests/think-tags.test.ts tests/chat-think-tags.integration.test.ts tests/goanyai-video.test.ts tests/goanyai-qiniu.test.ts tests/minimax-h3-context.test.ts tests/minimax-speech.test.ts tests/directing-method.test.ts tests/h3-style-prompt.test.ts tests/h3-expression.test.ts tests/h3-character-contract.test.ts tests/h3-shot-plan.test.ts tests/style-presets.test.ts tests/combat-craft.test.ts tests/combat-shot-templates.test.ts tests/combat-schools.test.ts tests/h3-combat-timeline.test.ts tests/h3-dialogue-policy.test.ts tests/h3-prompt-validator.test.ts tests/h3-prompt-language.test.ts tests/h3-prompt-language.integration.test.ts tests/h3-subject-manifest.test.ts tests/reference-labels.test.ts tests/video-tasks.test.ts tests/video-task-replay.test.ts tests/prompt-relations.test.ts tests/realism-lexicon.test.ts tests/storyboard-continuity.test.ts tests/storyboard-board.test.ts tests/storyboard-pacing.test.ts tests/scene-model.test.ts tests/scene-model.integration.test.ts tests/mv-timeline.test.ts tests/mv-audio.integration.test.ts tests/mv-lyrics.test.ts tests/mv-project.test.ts tests/mv-production-brief.test.ts tests/mv-assemble.integration.test.ts tests/long-video.test.ts tests/long-video-storyboard.test.ts tests/long-video-cast-scenes.test.ts tests/long-video-items.test.ts tests/long-video-h3-optimize.integration.test.ts tests/character-profiles.test.ts tests/turnaround-engines.test.ts tests/turnaround-billing.test.ts tests/turnaround-billing.integration.test.ts tests/reference-audio.test.ts tests/server.integration.test.ts tests/slim-payload.integration.test.ts tests/chat-endpoint.integration.test.ts tests/h3-chat-truncation.integration.test.ts tests/h3-chat-refusal.integration.test.ts tests/local-z-image.integration.test.ts tests/local-qwen-image.integration.test.ts tests/agnes.integration.test.ts tests/apiaw.integration.test.ts tests/autodl.integration.test.ts tests/autodl-titi.integration.test.ts tests/autodl-titim.integration.test.ts tests/autodl-adl-action.integration.test.ts tests/autodl-h3-character-optimize.integration.test.ts tests/minimax.integration.test.ts tests/openrouter.integration.test.ts tests/openai-image.integration.test.ts tests/agent-chat.test.ts tests/agent.integration.test.ts tests/video-reverse.test.ts tests/video-observation.integration.test.ts tests/video-reverse.integration.test.ts tests/vchat.integration.test.ts tests/character-video.integration.test.ts",
+    "preview": "vite preview",
+    "test:unit": "node scripts/run-test-tier.mjs unit",
+    "test:integration": "node scripts/run-test-tier.mjs integration"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1158.0",
+    "@aws-sdk/s3-request-presigner": "^3.1158.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "lucide-react": "^1.25.0",
+    "qiniu": "^7.15.2",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "sqlite3": "^6.0.1",
+    "ssh2-sftp-client": "^12.1.1",
+    "undici": "^6.27.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.13.2",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@types/ssh2-sftp-client": "^9.0.6",
+    "@vitejs/plugin-react": "^6.0.3",
+    "@webgpu/types": "^0.1.74",
+    "concurrently": "^10.0.3",
+    "oxlint": "^1.71.0",
+    "playwright": "^1.61.1",
+    "tsx": "^4.23.1",
+    "typescript": "~6.0.2",
+    "vite": "^8.1.1"
+  }
+}

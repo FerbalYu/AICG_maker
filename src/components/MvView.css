@@ -1,0 +1,692 @@
+/* MV 制作台：左栏任务与新建表单，右栏概念 / 结构 / 分段 / 成片。
+   深色底 + 卡片，与素材库同一套语言。桌面端优先，窄屏退成单列。 */
+.mv-page {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 18px;
+  height: 100dvh;
+  padding: 26px 30px 30px;
+  box-sizing: border-box;
+  color: #eef0f6;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+.mv-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.mv-header > div {
+  flex: 1;
+  min-width: 300px;
+}
+
+.mv-header h1 {
+  margin: 0 0 4px;
+  font-size: 24px;
+}
+
+.mv-header p {
+  margin: 0;
+  color: #a5adbd;
+  font-size: 13px;
+}
+
+.mv-layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 18px;
+  min-height: 0;
+}
+
+.mv-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.mv-side h2 {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8b93a5;
+}
+
+.mv-job-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mv-job-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border: 1px solid #2c313d;
+  border-radius: 10px;
+  background: #12131a;
+  color: #dfe3ec;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mv-job-item:hover {
+  border-color: #3d4454;
+  background: #171922;
+}
+
+.mv-job-item.is-active {
+  border-color: #6f7bd6;
+  background: #1a1d2b;
+}
+
+.mv-job-item span {
+  font-size: 12px;
+  color: #8b93a5;
+}
+
+.mv-main {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.mv-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid #2c313d;
+  border-radius: 14px;
+  background: #121319;
+}
+
+.mv-card h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.mv-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.mv-concept-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.mv-concept-editor fieldset {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.mv-concept-editor label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.mv-concept-editor input,
+.mv-concept-editor textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #3d4454;
+  border-radius: 8px;
+  background: #0e1016;
+  color: inherit;
+  font: inherit;
+  line-height: 1.6;
+}
+
+.mv-concept-editor textarea { resize: vertical; }
+
+.mv-song-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.mv-song-head h2 {
+  margin: 0 0 4px;
+  font-size: 19px;
+}
+
+.mv-song-head audio {
+  height: 34px;
+  max-width: 420px;
+}
+
+.mv-song-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #8b93a5;
+}
+
+.mv-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  color: #9aa2b4;
+}
+
+.mv-field input,
+.mv-field select,
+.mv-field textarea,
+.mv-lyrics-editor textarea {
+  padding: 8px 10px;
+  border: 1px solid #2f3442;
+  border-radius: 8px;
+  background: #0c0d12;
+  color: #e8eaf1;
+  font-size: 13px;
+}
+
+.mv-field textarea,
+.mv-lyrics-editor textarea {
+  resize: vertical;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  line-height: 1.6;
+}
+
+.mv-muted {
+  margin: 0;
+  color: #8b93a5;
+  font-size: 12px;
+}
+
+.mv-error {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #7a3040;
+  border-radius: 10px;
+  background: #241419;
+  color: #f0b6c0;
+  font-size: 13px;
+}
+
+.mv-bad {
+  color: #f0a0b0;
+  font-size: 12px;
+  font-style: normal;
+}
+
+.mv-concept p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.mv-concept-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.mv-casting { gap: 0; padding: 0; }
+.mv-casting > .mv-card-head { padding: 20px 22px; }
+.mv-casting .mv-card-head h3 { font-size: 17px; margin-bottom: 6px; }
+.mv-casting-status { color: #bac4ff; font-size: 12px; white-space: nowrap; }
+.mv-casting-status.is-pending { color: #e3bf84; }
+.mv-casting-section { padding: 18px 22px; border-top: 1px solid #292d38; }
+.mv-casting-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+.mv-casting-heading h4 { margin: 0; color: #e8eaf1; font-size: 13px; font-weight: 600; }
+.mv-casting-heading span { color: #959eb1; font-size: 12px; font-weight: 400; }
+.mv-casting-heading h4 span { margin-left: 8px; }
+.mv-casting-heading p { margin-top: 6px; }
+.mv-role-list { border-top: 1px solid #292d38; }
+.mv-role-row { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(260px, 1fr); align-items: start; gap: 24px; padding: 18px 0; border-bottom: 1px solid #292d38; }
+.mv-role-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.mv-role-identity { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+.mv-role-number { color: #68728a; font-size: 12px; line-height: 24px; }
+.mv-role-title { display: flex; align-items: center; gap: 14px; min-height: 24px; }
+.mv-role-title strong { color: #eef0f6; font-size: 15px; }
+.mv-role-title > span { font-size: 11px; }
+.mv-role-ready { color: #9bc7b0; }
+.mv-role-pending { color: #e3bf84; }
+.mv-reference-details { min-width: 0; color: #959eb1; font-size: 12px; line-height: 1.6; }
+.mv-reference-details summary { cursor: pointer; padding: 5px 0; overflow-wrap: anywhere; }
+.mv-reference-details p { color: #b1b8c7; margin: 8px 0; overflow-wrap: anywhere; }
+.mv-reference-details small { color: #8993a7; }
+.mv-casting .cp-entry { gap: 8px; flex-wrap: wrap; }
+.mv-casting .cp-trigger { min-height: 40px; white-space: nowrap; }
+.mv-role-row .cp-entry-hint { display: none; }
+.mv-role-row.has-error { border-bottom-color: #7a3040; }
+.mv-casting-support { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(260px, 1fr); align-items: start; gap: 24px; }
+.mv-casting-support .mv-casting-heading { margin-bottom: 6px; }
+.mv-scene-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 9px 0; border-top: 1px solid #292d38; }
+.mv-scene-row summary { color: #d5d9e4; font-size: 13px; }
+.mv-casting .ghost-btn { min-height: 40px; white-space: nowrap; }
+.mv-casting-empty { margin: 0; padding: 12px 0; color: #959eb1; font-size: 12px; line-height: 1.6; }
+.mv-casting-footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 22px; border-top: 1px solid #343948; background: #171923; border-radius: 0 0 14px 14px; }
+.mv-casting-footer .primary-btn { min-height: 40px; min-width: 106px; white-space: nowrap; }
+.mv-casting-warning { margin: 0; color: #e3bf84; font-size: 12px; }
+.mv-casting > .mv-muted { padding: 12px 22px; }
+.mv-casting :is(button, summary):focus-visible { outline: 2px solid #8995ef; outline-offset: 3px; }
+
+.mv-cast {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.mv-sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mv-sections li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 10px;
+  border: 1px solid #2f3442;
+  border-radius: 9px;
+  background: #0f1016;
+  font-size: 12px;
+}
+
+.mv-sections li span {
+  color: #8b93a5;
+}
+
+.mv-lyrics-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.mv-inline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #9aa2b4;
+}
+
+.mv-inline input {
+  width: 84px;
+  padding: 6px 8px;
+  border: 1px solid #2f3442;
+  border-radius: 8px;
+  background: #0c0d12;
+  color: #e8eaf1;
+}
+
+.mv-lyrics-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.mv-batch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mv-segment-nav {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: 12px 0;
+  border-bottom: 1px solid #343b4b;
+  background: #121319;
+}
+
+.mv-segment-nav > strong { font-size: 13px; font-weight: 600; }
+.mv-segment-nav select { min-width: 210px; max-width: 320px; }
+.mv-segment { scroll-margin-top: 92px; }
+.mv-segment:focus { outline: 2px solid #6a7da9; outline-offset: -1px; }
+
+.mv-segments {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mv-segment {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid #262b36;
+  border-radius: 12px;
+  background: #0f1016;
+  min-width: 0;
+}
+
+.mv-segment > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mv-segment > header > div {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mv-segment > header strong {
+  font-size: 14px;
+}
+
+.mv-state {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  border: 1px solid #333a49;
+  color: #98a1b4;
+}
+
+.mv-state.is-done {
+  border-color: #2f6b4a;
+  background: #10241a;
+  color: #8fd6ae;
+}
+
+.mv-state.is-busy {
+  border-color: #4b5a8a;
+  background: #141a2b;
+  color: #a9bdf2;
+}
+
+.mv-state.is-bad {
+  border-color: #7a3040;
+  background: #241419;
+  color: #f0a0b0;
+}
+
+.mv-lyric {
+  margin: 0;
+  padding: 4px 0 4px 14px;
+  border-left: 2px solid #6a7da9;
+  color: #e1e5ef;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.mv-continuity {
+  margin: 0;
+  padding: 10px 12px;
+  border-left: 2px solid #6a7da9;
+  background: #12151d;
+  color: #a9b5ce;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.mv-continuity b { margin-right: 10px; color: #c2d0f7; font-weight: 600; }
+.mv-continuity.is-waiting { border-color: #9b7b48; color: #d0b88f; }
+
+.mv-beat {
+  display: grid;
+  gap: 12px;
+}
+
+.mv-beat p {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 12px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.85;
+  color: #cdd2de;
+}
+
+.mv-beat b {
+  padding-top: 1px;
+  color: #8f98ad;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.mv-beat p > span {
+  max-width: 90ch;
+  overflow-wrap: anywhere;
+}
+
+/* The master's own timeline for this segment: when the song sings. */
+.mv-cues {
+  padding: 12px 14px;
+  border: 1px solid #262b36;
+  border-radius: 8px;
+  background: #12151d;
+}
+
+.mv-cues p {
+  margin: 0;
+}
+
+.mv-cues > .mv-muted {
+  margin-bottom: 8px;
+  color: #a9b5ce;
+  font-size: 12px;
+}
+
+.mv-cue-line {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  gap: 14px;
+  padding: 5px 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #cdd2de;
+}
+
+.mv-cue-line > span:first-child {
+  color: #8f98ad;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mv-cue-line small {
+  color: #9aaaca;
+  font-size: 11px;
+}
+
+/* Shared controls across the MV workspace, including picker entry points. */
+.mv-page :is(.ghost-btn, .primary-btn, .cp-trigger) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 9px 14px;
+  border: 1px solid #343b4b;
+  border-radius: 8px;
+  background: #1b1f29;
+  color: #dce1ed;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.mv-page :is(.ghost-btn, .cp-trigger):hover:not(:disabled) {
+  border-color: #59647b;
+  background: #252b38;
+  box-shadow: none;
+}
+
+.mv-page .primary-btn {
+  border-color: #a9bdf2;
+  background: #a9bdf2;
+  color: #111827;
+  font-weight: 600;
+}
+
+.mv-page .primary-btn:hover:not(:disabled) {
+  border-color: #c2d0f7;
+  background: #c2d0f7;
+}
+
+.mv-page :is(.mv-field, .mv-inline, .mv-lyrics-editor) :is(input, select, textarea) {
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 1px solid #343b4b;
+  border-radius: 8px;
+  background: #0c0f16;
+  color: #e1e5ef;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  color-scheme: dark;
+}
+
+.mv-page :is(input, textarea)::placeholder { color: #7f899d; }
+.mv-page :is(input, select, textarea):hover:not(:disabled) { border-color: #59647b; }
+.mv-page :is(input, select, textarea):focus { border-color: #a9bdf2; }
+
+.mv-page input::file-selector-button {
+  margin: -3px 10px -3px -6px;
+  padding: 5px 9px;
+  border: 1px solid #343b4b;
+  border-radius: 5px;
+  background: #1b1f29;
+  color: #dce1ed;
+  font: inherit;
+  cursor: pointer;
+}
+
+.mv-page :is(button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid #a9bdf2;
+  outline-offset: 3px;
+}
+
+.mv-page :is(button, input, select, textarea):disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.mv-header h1,
+.mv-song-head h2 {
+  text-wrap: balance;
+}
+
+/* The acceptance result of the generated clip. */
+.mv-check {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #262b36;
+  background: #0b0c11;
+}
+
+.mv-check p {
+  margin: 0 0 4px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.mv-check.is-pass {
+  border-color: #24503a;
+}
+
+.mv-check.is-fail {
+  border-color: #5a2a34;
+}
+
+.mv-segment video {
+  width: 100%;
+  max-width: 560px;
+  border-radius: 10px;
+  background: #000;
+}
+
+.mv-segment-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 16px;
+  border-top: 1px solid #262b36;
+}
+
+.mv-segment-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.mv-segment-actions audio {
+  height: 36px;
+  width: 280px;
+  max-width: 100%;
+  color-scheme: dark;
+}
+
+.mv-main video {
+  width: 100%;
+  max-width: 900px;
+  border-radius: 12px;
+  background: #000;
+}
+
+@media (max-width: 1080px) {
+  .mv-page {
+    height: auto;
+    overflow: visible;
+    padding: 18px;
+  }
+
+  .mv-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mv-main,
+  .mv-side {
+    overflow: visible;
+  }
+}

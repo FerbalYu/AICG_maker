@@ -1,0 +1,43 @@
+.narrative-page { width: 100%; min-height: 100vh; padding: 28px 32px 60px; color: #eef0f6; box-sizing: border-box; }
+.narrative-header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.narrative-header > div { flex: 1; min-width: 280px; }
+.narrative-header h1 { margin: 0 0 6px; font-size: 26px; }
+.narrative-header p, .narrative-rail p { margin: 6px 0 14px; color: #a5adbd; font-size: 13px; }
+.narrative-status { min-height: 42px; padding: 14px 0; font-size: 13px; color: #b8c1d4; }
+.narrative-status [role="alert"] { display: block; margin-top: 8px; color: #ff9a9a; }
+.narrative-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 24px; align-items: start; }
+.narrative-editor fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.narrative-page label { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; font-size: 13px; color: #c9cfdd; }
+.narrative-page input, .narrative-page textarea { width: 100%; box-sizing: border-box; border: 1px solid #383d4a; border-radius: 8px; background: #151820; color: #eef0f6; padding: 10px 12px; font: inherit; }
+.narrative-page textarea { resize: vertical; line-height: 1.6; }
+.narrative-page input:focus, .narrative-page textarea:focus { outline: 2px solid #8273ed; outline-offset: 1px; }
+.narrative-page input[type="file"] { padding: 8px; font-size: 12px; }
+.narrative-page button:disabled { opacity: .45; cursor: not-allowed; }
+.narrative-script { margin: 18px 0; padding: 14px; border: 1px solid #343a48; border-radius: 10px; }
+.narrative-script summary { cursor: pointer; font-size: 14px; }
+.narrative-script textarea { margin: 14px 0 10px; }
+.narrative-shot { margin: 18px 0; border: 1px solid #343a48; border-radius: 12px; background: #1c202a; padding: 18px; }
+.narrative-shot-heading { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.narrative-shot-heading h2 { margin: 0; font-size: 17px; }
+.narrative-shot-heading > span { flex: 1; min-width: 170px; color: #a5adbd; font-size: 12px; }
+.narrative-shot-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 36%); gap: 20px; }
+.narrative-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+/* 镜头里的人物原型：选择器本身沿用生成栏那套组件，这里只清掉它自带的外边距。 */
+.narrative-characters { margin: 0 0 14px; }
+.narrative-characters .cp-picker { margin: 0; }
+.narrative-characters-hint { margin: 6px 0 0; color: #8d94a6; font-size: 12px; line-height: 1.5; }
+.narrative-page audio { width: 100%; }
+.narrative-visual img, .narrative-visual video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #0d1016; border-radius: 8px; margin-bottom: 14px; }
+.narrative-placeholder { display: grid; place-items: center; aspect-ratio: 16 / 9; border: 1px dashed #525b70; border-radius: 8px; margin-bottom: 14px; color: #9ca6bb; font-size: 13px; }
+.narrative-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.narrative-rail { position: sticky; top: 20px; border: 1px solid #343a48; background: #1c202a; border-radius: 12px; padding: 20px; min-width: 0; }
+.narrative-rail h2 { margin: 0 0 12px; font-size: 16px; }
+.narrative-duration { display: block; font-size: 30px; font-variant-numeric: tabular-nums; }
+.narrative-rail ol { padding-left: 18px; margin: 16px 0 26px; font-size: 12px; line-height: 1.8; color: #c9cfdd; }
+.narrative-rail section { border-top: 1px solid #343a48; padding-top: 18px; margin-bottom: 24px; }
+.narrative-rail video { width: 100%; margin-bottom: 10px; }
+.narrative-rail a { display: block; margin: 10px 0; color: #b6a9ff; font-size: 13px; }
+.narrative-project { display: block; width: 100%; text-align: left; margin-bottom: 8px; overflow-wrap: anywhere; }
+.narrative-project small { display: block; margin-top: 6px; color: #a5adbd; font-size: 11px; }
+@media (max-width: 1100px) { .narrative-page { padding: 20px; } .narrative-layout { grid-template-columns: minmax(0, 1fr) 240px; gap: 16px; } .narrative-shot-grid { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .narrative-layout { grid-template-columns: 1fr; } .narrative-rail { position: static; } .narrative-pair { grid-template-columns: 1fr; } }

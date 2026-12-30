@@ -1,0 +1,181 @@
+/* =========================
+   Notifications (Ant Design style)
+   Fixed-corner stack that floats above every panel, so a failure is visible
+   wherever the user is looking instead of sitting in the document flow.
+   ========================= */
+.notification-stack {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(392px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.notification-stack.is-topLeft {
+  top: 16px;
+  left: 16px;
+}
+
+.notification-stack.is-topRight {
+  top: 16px;
+  right: 16px;
+}
+
+.notification-stack.is-bottomLeft {
+  bottom: 16px;
+  left: 16px;
+  flex-direction: column-reverse;
+}
+
+.notification-stack.is-bottomRight {
+  bottom: 16px;
+  right: 16px;
+  flex-direction: column-reverse;
+}
+
+.notice-card {
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #1b1b1f;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.55),
+    0 2px 8px rgba(0, 0, 0, 0.35);
+  animation: notice-slide-in 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.notice-card.is-clickable {
+  cursor: pointer;
+}
+
+.notice-card.is-clickable:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+}
+
+/* Neutral card, colored icon: the Ant Design default, kept legible on the
+   dark workbench background where a washed pastel fill loses its contrast. */
+.notice-icon {
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.notice-icon.is-success {
+  color: #34d399;
+}
+
+.notice-icon.is-error {
+  color: #f87171;
+}
+
+.notice-icon.is-warning {
+  color: #fbbf24;
+}
+
+.notice-icon.is-info {
+  color: #818cf8;
+}
+
+.notice-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.notice-message {
+  color: #fafafa;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.notice-description {
+  margin-top: 4px;
+  color: #a1a1aa;
+  font-size: 12.5px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.notice-actions {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+}
+
+.notice-btn {
+  padding: 4px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e4e4e7;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.notice-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fafafa;
+}
+
+.notice-close {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #71717a;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.notice-close:hover {
+  color: #fafafa;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+@keyframes notice-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.notification-stack.is-bottomLeft .notice-card,
+.notification-stack.is-bottomRight .notice-card {
+  animation-name: notice-slide-in-up;
+}
+
+@keyframes notice-slide-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notice-card,
+  .notification-stack.is-bottomLeft .notice-card,
+  .notification-stack.is-bottomRight .notice-card {
+    animation: none;
+  }
+}

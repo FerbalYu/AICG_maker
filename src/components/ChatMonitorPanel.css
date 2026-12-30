@@ -1,0 +1,343 @@
+/* 上游 Chat 观察窗：固定在右下角的可拖动小窗，只服务于提示词优化这条链路的观测。 */
+
+.chat-monitor {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 60;
+  width: 384px;
+  max-height: min(72vh, 620px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 14px;
+  background: rgba(14, 14, 17, 0.94);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.09),
+    0 24px 60px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(14px);
+}
+
+/* 拖动过之后位置由内联 left/top 接管，right/bottom 必须让位，否则两个约束会打架。 */
+.chat-monitor.is-positioned {
+  right: auto;
+  bottom: auto;
+}
+
+.chat-monitor.is-collapsed {
+  max-height: none;
+}
+
+.chat-monitor-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px 9px 12px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.chat-monitor-head:active {
+  cursor: grabbing;
+}
+
+.chat-monitor.is-collapsed .chat-monitor-head {
+  border-bottom: none;
+}
+
+.chat-monitor-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: #6b7280;
+}
+
+.chat-monitor-dot.is-running {
+  background: #34d399;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.16);
+  animation: chat-monitor-pulse 1.4s ease-in-out infinite;
+}
+
+.chat-monitor-dot.is-done {
+  background: #60a5fa;
+}
+
+.chat-monitor-dot.is-error {
+  background: #f87171;
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.18);
+}
+
+.chat-monitor-dot.is-offline,
+.chat-monitor-dot.is-idle {
+  background: #4b5563;
+}
+
+@keyframes chat-monitor-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.chat-monitor-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #f4f4f5;
+}
+
+.chat-monitor-headline {
+  font-size: 11.5px;
+  color: #9ca3af;
+  font-variant-numeric: tabular-nums;
+}
+
+.chat-monitor-rate {
+  margin-left: auto;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(52, 211, 153, 0.12);
+  color: #6ee7b7;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chat-monitor-icon {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #9ca3af;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.chat-monitor-icon:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #f4f4f5;
+}
+
+.chat-monitor-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  overflow-y: auto;
+}
+
+.chat-monitor-empty {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: #9ca3af;
+}
+
+.chat-monitor-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.chat-monitor-model {
+  font-size: 12px;
+  font-weight: 600;
+  color: #e5e7eb;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-monitor-chip {
+  padding: 1.5px 6px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #a1a1aa;
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+.chat-monitor-chip.is-stream {
+  background: rgba(96, 165, 250, 0.14);
+  color: #93c5fd;
+}
+
+.chat-monitor-sub {
+  font-size: 10.5px;
+  color: #71717a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-monitor-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 8px 9px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.chat-monitor-metrics > div {
+  min-width: 0;
+}
+
+.chat-monitor-metrics dt {
+  font-size: 10px;
+  color: #71717a;
+}
+
+.chat-monitor-metrics dd {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #e4e4e7;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-monitor-metrics dd i {
+  margin-left: 4px;
+  font-style: normal;
+  font-size: 9.5px;
+  color: #71717a;
+}
+
+.chat-monitor-error {
+  padding: 8px 9px;
+  border-radius: 9px;
+  background: rgba(248, 113, 113, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(248, 113, 113, 0.22);
+}
+
+.chat-monitor-error strong {
+  display: block;
+  font-size: 10.5px;
+  color: #fca5a5;
+  font-weight: 600;
+}
+
+.chat-monitor-error p {
+  margin: 4px 0 0;
+  font-size: 11px;
+  line-height: 1.55;
+  color: #fecaca;
+  word-break: break-word;
+  max-height: 108px;
+  overflow-y: auto;
+}
+
+.chat-monitor-content {
+  max-height: 210px;
+  overflow-y: auto;
+  padding: 8px 9px;
+  border-radius: 9px;
+  background: #0a0a0c;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  font-size: 11.5px;
+  line-height: 1.62;
+  color: #d4d4d8;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.chat-monitor-content-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  color: #71717a;
+}
+
+.chat-monitor-jump {
+  margin-left: auto;
+  padding: 2px 7px;
+  border: none;
+  border-radius: 5px;
+  background: rgba(96, 165, 250, 0.16);
+  color: #93c5fd;
+  font-size: 10.5px;
+  cursor: pointer;
+}
+
+.chat-monitor-request summary {
+  font-size: 10.5px;
+  color: #9ca3af;
+  cursor: pointer;
+}
+
+.chat-monitor-request-body {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.chat-monitor-request-body span {
+  font-size: 10px;
+  color: #71717a;
+}
+
+.chat-monitor-request-body pre {
+  margin: 0;
+  max-height: 150px;
+  overflow: auto;
+  padding: 7px 8px;
+  border-radius: 7px;
+  background: #0a0a0c;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  font-size: 10.5px;
+  line-height: 1.55;
+  color: #a1a1aa;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.chat-monitor-history {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.chat-monitor-history-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 0 auto;
+  padding: 3px 7px;
+  border: none;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #a1a1aa;
+  font-size: 10px;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+
+.chat-monitor-history-item.is-active {
+  background: rgba(255, 255, 255, 0.13);
+  color: #f4f4f5;
+}
+
+.chat-monitor-history-item.is-error {
+  color: #fca5a5;
+}
+
+.chat-monitor-history-item:hover {
+  background: rgba(255, 255, 255, 0.16);
+}

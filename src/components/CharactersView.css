@@ -1,0 +1,53 @@
+/* 顶部「人物原型」独立页面：页头 + 铺满剩余高度的人物库（复用弹窗里那套界面）。
+   用 100dvh 的 grid 而不是 min-height，否则 100% 高度无法解析，整页会被 50 张卡片撑长。 */
+.characters-page {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 16px;
+  height: 100dvh;
+  padding: 28px 32px 32px;
+  box-sizing: border-box;
+  color: #eef0f6;
+}
+
+.characters-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.characters-header > div {
+  flex: 1;
+  min-width: 280px;
+}
+
+.characters-header h1 {
+  margin: 0 0 6px;
+  font-size: 26px;
+}
+
+.characters-header p {
+  margin: 0;
+  color: #a5adbd;
+  font-size: 13px;
+}
+
+.characters-page .cp-picker-page {
+  min-height: 0;
+  margin: 0;
+}
+
+.characters-page .cp-picker-page .cp-shell {
+  height: 100%;
+  border: 1px solid #343a48;
+  border-radius: 14px;
+  background: #15151b;
+  overflow: hidden;
+}
+
+@media (max-width: 1100px) {
+  .characters-page {
+    padding: 20px;
+  }
+}
